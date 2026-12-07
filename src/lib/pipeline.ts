@@ -210,3 +210,46 @@ export const findDuplicate = (
 };
 
 export const compareUrgent = (a: { urgente?: boolean | null }, b: { urgente?: boolean | null }) => (b.urgente ? 1 : 0) - (a.urgente ? 1 : 0);
+
+const WORD_FIELDS: { key: keyof Client; label: string }[] = [
+  { key: "nome", label: "Nome" },
+  { key: "observacoes", label: "Obs." },
+  { key: "email", label: "E-mail" },
+  { key: "endereco", label: "Endereço" },
+  { key: "matricula", label: "Matrícula" },
+  { key: "orgao_nome", label: "Órgão" },
+  { key: "orgao", label: "Convênio" },
+  { key: "origem", label: "Origem" },
+  { key: "tipo_contrato", label: "Tipo" },
+  { key: "banco_recebimento", label: "Banco" },
+  { key: "agencia_recebimento", label: "Agência" },
+  { key: "conta_recebimento", label: "Conta" },
+  { key: "cpf", label: "CPF" },
+  { key: "telefone", label: "Telefone" },
+];
+
+export type WordMatch = { label: string; snippet: string } | null;
+
+/**
+ * Busca por palavras em todos os campos de texto do cliente.
+ * Ignora acentos/maiúsculas; todas as palavras precisam aparecer (em qualquer campo).
+ * Retorna false se não casou; caso contrário, o primeiro campo (fora o nome) onde achou uma palavra.
+ */
+export const matchClientWords = (c: Partial<Client>, query: string): false | WordMatch => {
+  const words = normalizeName(query).split(" ").filter(Boolean);
+  if (!words.length) return null;
+  const values = WORD_FIELDS.map((f) => ({ label: f.label, raw: String(c[f.key] ?? ""), norm: normalizeName(String(c[f.key] ?? "")) }));
+  const all = values.map((v) => v.norm).join(" \u0001 ");
+  if (!words.every((w) => all.includes(w))) return false;
+  for (const v of values) {
+    if (v.label === "Nome") continue;
+    const w = words.find((w) => v.norm.includes(w));
+    if (!w) continue;
+    const flat = v.raw.replace(/\s+/g, " ").trim();
+    const idx = normalizeName(flat).indexOf(w);
+    const start = Math.max(0, idx - 30);
+    const end = Math.min(flat.length, idx + w.length + 30);
+    return { label: v.label, snippet: `${start > 0 ? "…" : ""}${flat.slice(start, end)}${end < flat.length ? "…" : ""}` };
+  }
+  return null;
+};

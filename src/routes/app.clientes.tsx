@@ -11,7 +11,7 @@ import {
   AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle, AlertDialogTrigger,
 } from "@/components/ui/alert-dialog";
 import { ClientFormDialog } from "@/components/ClientFormDialog";
-import { STAGES, ORGAOS, formatBRL, formatPct, formatPhoneForWhatsApp, onlyDigits, isValidCPF, formatCPF, stageLabel, stageColor, stagePriority, compareUrgent, type Client, type PipelineStage } from "@/lib/pipeline";
+import { STAGES, ORGAOS, formatBRL, formatPct, formatPhoneForWhatsApp, onlyDigits, isValidCPF, formatCPF, stageLabel, stageColor, stagePriority, compareUrgent, matchClientWords, type Client, type PipelineStage } from "@/lib/pipeline";
 import { StageFlag } from "@/components/StageFlag";
 import { UrgentToggle } from "@/components/UrgentToggle";
 import { Plus, Search, MessageCircle, Pencil, Trash2, Download, X, ArrowUp, ArrowDown, ArrowUpDown, ChevronLeft, ChevronRight, Image as ImageIcon } from "lucide-react";
@@ -40,7 +40,7 @@ function ClientesPage() {
   const [loading, setLoading] = useState(true);
 
   // search & filters
-  const [searchType, setSearchType] = useState<"nome" | "cpf" | "telefone" | "orgao">("nome");
+  const [searchType, setSearchType] = useState<"tudo" | "nome" | "cpf" | "telefone" | "orgao">("tudo");
   const [search, setSearch] = useState("");
   const [stageFilter, setStageFilter] = useState<string>("all");
   const [onlyUrgent, setOnlyUrgent] = useState(false);
@@ -94,6 +94,7 @@ function ClientesPage() {
         if (!c.orgao) return false;
         return c.orgao.toLowerCase() === q;
       }
+      if (searchType === "tudo") return matchClientWords(c, search) !== false;
       return c.nome.toLowerCase().includes(q);
     });
   }, [clients, search, searchType, stageFilter, cpfValid, onlyUrgent]);
@@ -213,9 +214,10 @@ function ClientesPage() {
 
       <Card className="p-4" style={{ background: "var(--gradient-card)" }}>
         <div className="flex flex-col gap-3 md:flex-row md:items-center">
-          <Select value={searchType} onValueChange={(v) => setSearchType(v as "nome" | "cpf" | "telefone" | "orgao")}>
+          <Select value={searchType} onValueChange={(v) => setSearchType(v as "tudo" | "nome" | "cpf" | "telefone" | "orgao")}>
             <SelectTrigger className="md:w-40"><SelectValue /></SelectTrigger>
             <SelectContent>
+              <SelectItem value="tudo">Tudo (palavras)</SelectItem>
               <SelectItem value="nome">Por nome</SelectItem>
               <SelectItem value="cpf">Por CPF</SelectItem>
               <SelectItem value="telefone">Por telefone</SelectItem>
@@ -242,6 +244,8 @@ function ClientesPage() {
                       ? "Digite o CPF (000.000.000-00)"
                       : searchType === "telefone"
                       ? "Buscar por telefone..."
+                      : searchType === "tudo"
+                      ? "Buscar palavras em todos os dados (ex.: observação)..."
                       : "Buscar por nome..."
                   }
                   inputMode={searchType === "cpf" || searchType === "telefone" ? "numeric" : "text"}
@@ -301,7 +305,7 @@ function ClientesPage() {
           <div className="mt-3 flex flex-wrap gap-2">
             {search.trim() && (
               <Badge variant="secondary" className="gap-1">
-                {searchType === "cpf" ? "CPF" : searchType === "telefone" ? "Telefone" : searchType === "orgao" ? "Convênio" : "Nome"}: {search}
+                {searchType === "cpf" ? "CPF" : searchType === "telefone" ? "Telefone" : searchType === "orgao" ? "Convênio" : searchType === "tudo" ? "Palavras" : "Nome"}: {search}
                 <button onClick={() => setSearch("")} className="ml-1 hover:text-destructive"><X className="h-3 w-3" /></button>
               </Badge>
             )}
@@ -326,6 +330,7 @@ function ClientesPage() {
               <div className="grid grid-cols-[minmax(0,1fr)_auto] items-start gap-2">
                 <button type="button" className="min-w-0 text-left" onClick={() => { setEditing(c); setOpenForm(true); }}>
                   <span className="flex items-center gap-1"><UrgentToggle clientId={c.id} value={!!c.urgente} onChange={(v) => setUrgent(c.id, v)} /><span className="truncate font-semibold">{c.nome}</span></span>
+                  <WordSnippet client={c} query={searchType === "tudo" ? search : ""} />
                   <span className="block truncate text-xs text-muted-foreground">{c.cpf || c.orgao || "Sem CPF informado"}</span>
                   <span className="block truncate text-[11px] text-muted-foreground">{dateLabel(c)}</span>
                 </button>
@@ -404,6 +409,7 @@ function ClientesPage() {
                     >
                       {c.nome}
                     </button>
+                    <WordSnippet client={c} query={searchType === "tudo" ? search : ""} />
 
                     {c.cpf && <div className="text-xs text-muted-foreground">{c.cpf}</div>}
                     <div className="text-[11px] text-muted-foreground">{dateLabel(c)}</div>
@@ -498,6 +504,17 @@ function ClientesPage() {
         margem={Number(reportClient?.margem_disponivel ?? 0)}
         fator={reportClient?.fator ? Number(reportClient.fator) : null}
       />
+    </div>
+  );
+}
+
+function WordSnippet({ client, query }: { client: Client; query: string }) {
+  if (!query.trim()) return null;
+  const m = matchClientWords(client, query);
+  if (!m) return null;
+  return (
+    <div className="mt-0.5 truncate text-xs text-muted-foreground" title={m.snippet}>
+      <span className="font-medium">{m.label}:</span> <mark className="rounded bg-primary/15 px-0.5 text-foreground">{m.snippet}</mark>
     </div>
   );
 }

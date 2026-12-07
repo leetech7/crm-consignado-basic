@@ -26,3 +26,16 @@ test("cliente urgente vem antes de não urgente", () => {
   const list = [{ urgente: false }, { urgente: true }].sort(compareUrgent);
   deepStrictEqual(list[0]?.urgente, true);
 });
+
+import { matchClientWords } from "./pipeline";
+describe("matchClientWords", () => {
+  test("acha palavra na observação ignorando acento e maiúscula", () => {
+    const r = matchClientWords({ nome: "Ana", observacoes: "Ligar depois do dia 10, aposentada" }, "APOSENTADA");
+    deepStrictEqual(r && r.label, "Obs.");
+  });
+  test("exige todas as palavras, em qualquer campo", () => {
+    const c = { nome: "João", observacoes: "aposentado", banco_recebimento: "Banese" };
+    deepStrictEqual(!!matchClientWords(c, "joao banese"), true);
+    deepStrictEqual(matchClientWords(c, "joao itau"), false);
+  });
+});
