@@ -23,6 +23,7 @@ export type Database = {
           tipo: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           client_id: string
           created_at?: string
@@ -56,6 +57,7 @@ export type Database = {
           updated_at: string
           updated_by: string | null
         }
+        ComputedFields: never
         Insert: {
           fator: number
           idade: number
@@ -84,6 +86,7 @@ export type Database = {
           status: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           applied_at?: string | null
           attachment_id?: string | null
@@ -139,6 +142,7 @@ export type Database = {
           storage_path: string
           uploaded_by: string
         }
+        ComputedFields: never
         Insert: {
           categoria?: string
           client_id: string
@@ -189,6 +193,7 @@ export type Database = {
           valor_parcela: number | null
           valor_troco: number | null
         }
+        ComputedFields: never
         Insert: {
           banco?: string | null
           client_id: string
@@ -275,6 +280,7 @@ export type Database = {
           valor_bruto: number | null
           valor_rps_total: number | null
         }
+        ComputedFields: never
         Insert: {
           agencia_recebimento?: string | null
           banco_recebimento?: string | null
@@ -370,6 +376,7 @@ export type Database = {
           valor: number
           vendedor_id: string
         }
+        ComputedFields: never
         Insert: {
           client_id: string
           created_at?: string
@@ -411,6 +418,7 @@ export type Database = {
           titulo: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           author_id: string
           conteudo?: string
@@ -442,6 +450,7 @@ export type Database = {
           id: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           commission_rate?: number
           created_at?: string
@@ -469,6 +478,7 @@ export type Database = {
           owner_id: string
           tipo: string
         }
+        ComputedFields: never
         Insert: {
           canal?: string
           client_id?: string | null
@@ -500,6 +510,7 @@ export type Database = {
           granted_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           granted_at?: string
           user_id: string
@@ -525,6 +536,7 @@ export type Database = {
           role: Database["public"]["Enums"]["app_role"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
