@@ -9,3 +9,4 @@
 - [x] Criar tela de painel com KPIs: digitados, em negociação, quentes, total de trocos e propostas enviadas.
 - [x] Adicionar Matrícula ao cadastro, leitura de extrato e revisão da IA; conferir preenchimento e persistência.
 - [x] Adicionar Órgão separado de Convênio ao cadastro e à leitura da IA; verificar aplicação e persistência.
+- [ ] Adicionar Canal % e RPS canal; verificar cálculo automático e salvamento no cadastro.

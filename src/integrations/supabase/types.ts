@@ -242,6 +242,7 @@ export type Database = {
         Row: {
           agencia_recebimento: string | null
           banco_recebimento: string | null
+          canal_pct: number | null
           compra_divida: number | null
           conta_recebimento: string | null
           cpf: string | null
@@ -269,6 +270,7 @@ export type Database = {
           owner_id: string
           paid_at: string | null
           proximo_contato: string | null
+          rps_canal: number | null
           saldo_a: number | null
           stage: Database["public"]["Enums"]["pipeline_stage"]
           taxa_rps: number | null
@@ -284,6 +286,7 @@ export type Database = {
         Insert: {
           agencia_recebimento?: string | null
           banco_recebimento?: string | null
+          canal_pct?: number | null
           compra_divida?: number | null
           conta_recebimento?: string | null
           cpf?: string | null
@@ -311,6 +314,7 @@ export type Database = {
           owner_id: string
           paid_at?: string | null
           proximo_contato?: string | null
+          rps_canal?: never
           saldo_a?: number | null
           stage?: Database["public"]["Enums"]["pipeline_stage"]
           taxa_rps?: number | null
@@ -325,6 +329,7 @@ export type Database = {
         Update: {
           agencia_recebimento?: string | null
           banco_recebimento?: string | null
+          canal_pct?: number | null
           compra_divida?: number | null
           conta_recebimento?: string | null
           cpf?: string | null
@@ -352,6 +357,7 @@ export type Database = {
           owner_id?: string
           paid_at?: string | null
           proximo_contato?: string | null
+          rps_canal?: never
           saldo_a?: number | null
           stage?: Database["public"]["Enums"]["pipeline_stage"]
           taxa_rps?: number | null

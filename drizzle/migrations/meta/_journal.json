@@ -169,6 +169,13 @@
       "when": 1795370416024,
       "tag": "0023_add_client_urgente",
       "breakpoints": true
+    },
+    {
+      "idx": 24,
+      "version": "7",
+      "when": 1797254665569,
+      "tag": "0024_add_client_channel_rps",
+      "breakpoints": true
     }
   ]
 }
