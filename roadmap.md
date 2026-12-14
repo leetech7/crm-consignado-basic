@@ -14,3 +14,4 @@
 - [x] Substituir Valor do RPS por Total RPS = RPS canal + Valor loja, usando o total no salvamento e no líquido cliente.
 - [x] Remover o campo RPS % do cadastro, preservando a taxa já salva em cada cliente.
 - [x] Mover Líquido cliente para o final da seção Valores, com destaque visual.
+- [x] Diminuir os campos de porcentagem do cadastro para caber 6 dígitos.

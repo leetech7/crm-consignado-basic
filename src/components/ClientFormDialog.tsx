@@ -762,7 +762,7 @@ export function ClientFormDialog({ open, onOpenChange, client, onSaved }: Props)
                 <Label>Compra de dívida (saldo)</Label>
                 <MaskedNumberInput kind="brl" value={form.compra_divida} onChange={(v) => update("compra_divida", v)} />
               </div>
-              <div className="min-w-0 space-y-1">
+              <div className="w-28 min-w-0 space-y-1">
                 <Label>% de juros da dívida</Label>
                 <MaskedNumberInput kind="pct" value={form.juros_divida_pct} onChange={(v) => update("juros_divida_pct", v)} />
               </div>
@@ -869,7 +869,7 @@ export function ClientFormDialog({ open, onOpenChange, client, onSaved }: Props)
                   value={totalRps.toLocaleString("pt-BR", { style: "currency", currency: "BRL" })}
                 />
               </div>
-              <div className="min-w-0 space-y-1">
+              <div className="w-28 min-w-0 space-y-1">
                 <Label>Canal %</Label>
                 <MaskedNumberInput kind="pct" value={form.canal_pct} onChange={(v) => update("canal_pct", v)} title="Canal %" />
               </div>
@@ -877,7 +877,7 @@ export function ClientFormDialog({ open, onOpenChange, client, onSaved }: Props)
                 <Label>RPS canal</Label>
                 <MaskedNumberInput kind="brl" readOnly className="bg-muted/50 text-calc" title="Valor bruto × Canal %" value={rpsCanal.toFixed(2)} />
               </div>
-              <div className="min-w-0 space-y-1">
+              <div className="w-28 min-w-0 space-y-1">
                 <Label>% Loja RPS</Label>
                 <MaskedNumberInput kind="pct" value={form.loja_rps_pct} onChange={(v) => update("loja_rps_pct", v)} title="% Loja RPS" />
               </div>
