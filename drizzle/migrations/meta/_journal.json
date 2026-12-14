@@ -176,6 +176,13 @@
       "when": 1797254665569,
       "tag": "0024_add_client_channel_rps",
       "breakpoints": true
+    },
+    {
+      "idx": 25,
+      "version": "7",
+      "when": 1797254752258,
+      "tag": "0025_add_client_store_rps",
+      "breakpoints": true
     }
   ]
 }

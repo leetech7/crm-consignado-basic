@@ -80,6 +80,8 @@ export interface Client {
   taxa_rps: number | null;
   canal_pct?: number | null;
   rps_canal?: number | null;
+  loja_rps_pct?: number | null;
+  valor_loja?: number | null;
   valor_bruto: number | null;
   valor_rps_total: number | null;
   compra_divida: number | null;

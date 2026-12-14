@@ -10,3 +10,4 @@
 - [x] Adicionar Matrícula ao cadastro, leitura de extrato e revisão da IA; conferir preenchimento e persistência.
 - [x] Adicionar Órgão separado de Convênio ao cadastro e à leitura da IA; verificar aplicação e persistência.
 - [ ] Adicionar Canal % e RPS canal; verificar cálculo automático e salvamento no cadastro.
+- [ ] Adicionar % Loja RPS com duas casas decimais e Valor loja = Saldo A × % Loja RPS; verificar cálculo e salvamento.

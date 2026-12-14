@@ -257,6 +257,7 @@ export type Database = {
           idade: number | null
           juros_divida: number | null
           juros_divida_pct: number | null
+          loja_rps_pct: number | null
           margem_disponivel: number | null
           margem_rcc: number | null
           margem_rmc: number | null
@@ -280,6 +281,7 @@ export type Database = {
           updated_at: string
           urgente: boolean
           valor_bruto: number | null
+          valor_loja: number | null
           valor_rps_total: number | null
         }
         ComputedFields: never
@@ -301,6 +303,7 @@ export type Database = {
           idade?: number | null
           juros_divida?: number | null
           juros_divida_pct?: number | null
+          loja_rps_pct?: number | null
           margem_disponivel?: number | null
           margem_rcc?: number | null
           margem_rmc?: number | null
@@ -324,6 +327,7 @@ export type Database = {
           updated_at?: string
           urgente?: boolean
           valor_bruto?: number | null
+          valor_loja?: never
           valor_rps_total?: number | null
         }
         Update: {
@@ -344,6 +348,7 @@ export type Database = {
           idade?: number | null
           juros_divida?: number | null
           juros_divida_pct?: number | null
+          loja_rps_pct?: number | null
           margem_disponivel?: number | null
           margem_rcc?: number | null
           margem_rmc?: number | null
@@ -367,6 +372,7 @@ export type Database = {
           updated_at?: string
           urgente?: boolean
           valor_bruto?: number | null
+          valor_loja?: never
           valor_rps_total?: number | null
         }
         Relationships: []

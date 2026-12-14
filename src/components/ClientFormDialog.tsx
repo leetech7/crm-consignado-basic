@@ -8,7 +8,7 @@ import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogFooter } from "
 import { Input } from "@/components/ui/input";
 import { MaskedNumberInput } from "@/components/MaskedNumberInput";
 import { normalizeMatricula } from "@/lib/matricula";
-import { calculateChannelRps } from "@/lib/channelRps";
+import { calculateChannelRps, calculateStoreValue } from "@/lib/channelRps";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
@@ -104,6 +104,7 @@ const empty = {
   proximo_contato_hora: "",
   taxa_rps: "",
   canal_pct: "",
+  loja_rps_pct: "",
   valor_bruto: "",
   compra_divida: "",
   margem_disponivel: "",
@@ -268,6 +269,7 @@ export function ClientFormDialog({ open, onOpenChange, client, onSaved }: Props)
         proximo_contato_hora: timeStr === "00:00" ? "" : timeStr,
         taxa_rps: client.taxa_rps?.toString() ?? "",
         canal_pct: client.canal_pct?.toString() ?? "",
+        loja_rps_pct: client.loja_rps_pct?.toString() ?? "",
         valor_bruto: client.valor_bruto?.toString() ?? "",
         compra_divida: client.compra_divida?.toString() ?? "",
         margem_disponivel: client.margem_disponivel?.toString() ?? "",
@@ -372,6 +374,7 @@ export function ClientFormDialog({ open, onOpenChange, client, onSaved }: Props)
         : null,
       taxa_rps: form.taxa_rps ? parseFloat(form.taxa_rps) : 0,
       canal_pct: form.canal_pct ? Number(form.canal_pct) : null,
+      loja_rps_pct: form.loja_rps_pct ? Number(form.loja_rps_pct) : null,
       valor_bruto: form.valor_bruto ? parseFloat(form.valor_bruto) : 0,
       valor_rps_total: form.saldo_a && form.taxa_rps
         ? Number((parseFloat(form.saldo_a) * parseFloat(form.taxa_rps) / 100).toFixed(2))
@@ -895,6 +898,14 @@ export function ClientFormDialog({ open, onOpenChange, client, onSaved }: Props)
               <div className="min-w-0 space-y-1">
                 <Label>RPS canal</Label>
                 <MaskedNumberInput kind="brl" readOnly className="bg-muted/50 text-calc" title="Valor bruto × Canal %" value={calculateChannelRps(Number(form.valor_bruto), Number(form.canal_pct)).toFixed(2)} />
+              </div>
+              <div className="min-w-0 space-y-1">
+                <Label>% Loja RPS</Label>
+                <MaskedNumberInput kind="pct" value={form.loja_rps_pct} onChange={(v) => update("loja_rps_pct", v)} title="% Loja RPS" />
+              </div>
+              <div className="min-w-0 space-y-1">
+                <Label>Valor loja</Label>
+                <MaskedNumberInput kind="brl" readOnly className="bg-muted/50 text-calc" title="Saldo A × % Loja RPS" value={calculateStoreValue(Number(form.saldo_a), Number(form.loja_rps_pct)).toFixed(2)} />
               </div>
               <div className="min-w-0 space-y-1">
                 <Label>Margem RCC</Label>
