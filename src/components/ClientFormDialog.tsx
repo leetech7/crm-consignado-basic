@@ -870,19 +870,6 @@ export function ClientFormDialog({ open, onOpenChange, client, onSaved }: Props)
                 />
               </div>
               <div className="min-w-0 space-y-1">
-                <Label>Líquido cliente</Label>
-                <Input
-                  readOnly
-                  className="bg-muted font-semibold text-calc"
-                  title="Saldo A − Total RPS"
-                  value={(() => {
-                    const sa = parseFloat(form.saldo_a) || 0;
-                    return (sa - totalRps).toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
-                  })()}
-                />
-              </div>
-
-              <div className="min-w-0 space-y-1">
                 <Label>Canal %</Label>
                 <MaskedNumberInput kind="pct" value={form.canal_pct} onChange={(v) => update("canal_pct", v)} title="Canal %" />
               </div>
@@ -905,6 +892,18 @@ export function ClientFormDialog({ open, onOpenChange, client, onSaved }: Props)
               <div className="min-w-0 space-y-1">
                 <Label>Margem RMC</Label>
                 <MaskedNumberInput kind="brl" allowNegative value={form.margem_rmc} onChange={(v) => update("margem_rmc", v)} />
+              </div>
+              <div className="min-w-0 space-y-1 rounded-lg border border-success/60 bg-success/20 p-2">
+                <Label className="font-bold text-success">Líquido cliente</Label>
+                <Input
+                  readOnly
+                  className="border-success/50 bg-card font-bold text-calc"
+                  title="Saldo A − Total RPS"
+                  value={(() => {
+                    const sa = parseFloat(form.saldo_a) || 0;
+                    return (sa - totalRps).toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
+                  })()}
+                />
               </div>
             </div>
           </div>

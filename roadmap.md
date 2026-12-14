@@ -13,3 +13,4 @@
 - [x] Adicionar % Loja RPS com duas casas decimais e Valor loja = Saldo A × % Loja RPS; verificar cálculo e salvamento.
 - [x] Substituir Valor do RPS por Total RPS = RPS canal + Valor loja, usando o total no salvamento e no líquido cliente.
 - [x] Remover o campo RPS % do cadastro, preservando a taxa já salva em cada cliente.
+- [x] Mover Líquido cliente para o final da seção Valores, com destaque visual.
