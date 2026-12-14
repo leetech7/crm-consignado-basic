@@ -8,3 +8,4 @@
 - Portability JPG and PDF exports share paginated browser canvas rendering and report data; dynamically load jsPDF in the download handler to preserve identical accented text and avoid SSR browser dependencies.
 - Announcements and age-factor SELECT policies require manager/admin roles or a self-scoped team_reference_access approval; only admins manage approvals in Equipe, and signup must never create them, so new Sales accounts cannot read shared references automatically.
 - Channel and store RPS use pure helpers for live previews and generated database columns for persistence, keeping saved results consistent with their respective base amounts and percentages.
+- The client form saves the combined channel/store RPS in the existing total field and uses that same total for the client's net amount, avoiding divergent calculations.

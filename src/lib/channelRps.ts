@@ -9,3 +9,7 @@ export function calculateStoreValue(saldoA: number, lojaRpsPct: number): number 
   if (!Number.isFinite(saldoA) || !Number.isFinite(lojaRpsPct)) return 0;
   return Math.round((saldoA * lojaRpsPct / 100 + Number.EPSILON) * 100) / 100;
 }
+
+export function calculateTotalRps(rpsCanal: number, valorLoja: number): number {
+  return Math.round((rpsCanal + valorLoja + Number.EPSILON) * 100) / 100;
+}

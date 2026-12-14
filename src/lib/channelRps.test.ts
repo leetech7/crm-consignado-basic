@@ -1,6 +1,6 @@
 import { describe, test } from "node:test";
 import { strictEqual } from "node:assert";
-import { calculateChannelRps, calculateStoreValue } from "./channelRps";
+import { calculateChannelRps, calculateStoreValue, calculateTotalRps } from "./channelRps";
 
 describe("RPS canal = Valor bruto × Canal %", () => {
   test("aplica a porcentagem sobre o valor bruto", () => {
@@ -30,4 +30,11 @@ describe("Valor loja = Saldo A × % Loja RPS", () => {
     strictEqual(calculateStoreValue(8000, 0), 0);
     strictEqual(calculateStoreValue(0, 2.5), 0);
   });
+});
+
+test("Total RPS soma RPS canal e Valor loja", () => {
+  strictEqual(calculateTotalRps(250, 200), 450);
+  strictEqual(calculateTotalRps(151.85, 78.12), 229.97);
+  strictEqual(calculateTotalRps(250, 0), 250);
+  strictEqual(calculateTotalRps(0, 200), 200);
 });

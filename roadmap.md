@@ -11,3 +11,4 @@
 - [x] Adicionar Órgão separado de Convênio ao cadastro e à leitura da IA; verificar aplicação e persistência.
 - [ ] Adicionar Canal % e RPS canal; verificar cálculo automático e salvamento no cadastro.
 - [ ] Adicionar % Loja RPS com duas casas decimais e Valor loja = Saldo A × % Loja RPS; verificar cálculo e salvamento.
+- [ ] Substituir Valor do RPS por Total RPS = RPS canal + Valor loja, usando o total no salvamento e no líquido cliente.
