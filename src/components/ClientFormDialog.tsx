@@ -861,10 +861,6 @@ export function ClientFormDialog({ open, onOpenChange, client, onSaved }: Props)
                 />
               </div>
               <div className="min-w-0 space-y-1">
-                <Label>RPS %</Label>
-                <MaskedNumberInput kind="pct" value={form.taxa_rps} onChange={(v) => update("taxa_rps", v)} />
-              </div>
-              <div className="min-w-0 space-y-1">
                 <Label>Total RPS</Label>
                 <Input
                   readOnly
